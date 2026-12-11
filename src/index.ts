@@ -42,6 +42,7 @@ export {
   createRakitClient,
   type RakitClient,
   type RakitClientOptions,
+  type RakitRefreshOptions,
   type RakitRequestOptions,
 } from './client/createRakitClient';
 
@@ -84,6 +85,7 @@ export {
   type ToastProviderProps,
   type ToastVariant,
 } from './components/primitives/Toast';
+export { Spinner, type SpinnerProps, type SpinnerSize } from './components/primitives/Spinner';
 
 // Data Components
 export { DataGrid, type ColumnDef, type DataGridProps } from './components/data/DataGrid';

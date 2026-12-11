@@ -13,10 +13,26 @@ export interface RakitClientOptions {
   credentials?: RequestCredentials;
   /** Opsional header Bearer token jika aplikasi memakai token in-memory. */
   getAccessToken?: () => string | null | undefined;
-  /** Callback saat API mengembalikan `401 UNAUTHORIZED`. */
+  /** Callback saat API mengembalikan `401 UNAUTHORIZED` (setelah refresh otomatis gagal / tidak dikonfigurasi). */
   onUnauthorized?: () => void;
   /** Opsional custom `fetch` (berguna untuk SSR / unit test). */
   fetchFn?: typeof fetch;
+  /**
+   * Refresh sesi otomatis saat `401`: client memanggil endpoint refresh (cookie `HttpOnly`), lalu
+   * mengulang request asal **sekali** dengan header yang sama (termasuk `Idempotency-Key`).
+   * Refresh bersamaan dalam satu tab digabung jadi satu request, dan antar-tab diserialkan via
+   * Web Locks API bila tersedia (refresh token `rakit_be_rust` sekali pakai).
+   */
+  refresh?: RakitRefreshOptions;
+}
+
+export interface RakitRefreshOptions {
+  /** Endpoint refresh, misal `/api/v1/auth/refresh`. */
+  path: string;
+  /** Default `POST`. */
+  method?: string;
+  /** Nama Web Lock lintas tab (default `rakit-auth-refresh`). */
+  lockName?: string;
 }
 
 export interface RakitRequestOptions {
@@ -28,6 +44,18 @@ export interface RakitRequestOptions {
   idempotencyKey?: string;
   /** Jika `true`, memanfaatkan cache `ETag` / `If-None-Match` (`304 Not Modified`). */
   useEtag?: boolean;
+  /** Jangan coba refresh sesi saat `401` (misal untuk `login`, di mana `401` berarti password salah). */
+  skipAuthRefresh?: boolean;
+}
+
+interface LockManagerLike {
+  request<T>(name: string, callback: () => Promise<T>): Promise<T>;
+}
+
+function lockManager(): LockManagerLike | null {
+  if (typeof navigator === 'undefined') return null;
+  const locks = (navigator as Navigator & { locks?: LockManagerLike }).locks;
+  return locks && typeof locks.request === 'function' ? locks : null;
 }
 
 interface EtagCacheEntry {
@@ -53,6 +81,35 @@ export function createRakitClient(options: RakitClientOptions = {}) {
   const credentials = options.credentials ?? 'include';
   const fetchImpl = options.fetchFn ?? fetch;
   const etagCache = new Map<string, EtagCacheEntry>();
+  const refreshUrl = options.refresh
+    ? `${baseUrl}${options.refresh.path.startsWith('/') ? options.refresh.path : `/${options.refresh.path}`}`
+    : null;
+  let refreshInFlight: Promise<boolean> | null = null;
+
+  /** Satu refresh untuk semua request yang gagal `401` bersamaan; `true` bila sesi diperbarui. */
+  function refreshSession(): Promise<boolean> {
+    if (!options.refresh || !refreshUrl) return Promise.resolve(false);
+    if (!refreshInFlight) {
+      const { method = 'POST', lockName = 'rakit-auth-refresh' } = options.refresh;
+      const run = async () => {
+        try {
+          const res = await fetchImpl(refreshUrl, {
+            method,
+            headers: { Accept: 'application/json' },
+            credentials,
+          });
+          return res.ok;
+        } catch {
+          return false;
+        }
+      };
+      const locks = lockManager();
+      refreshInFlight = (locks ? locks.request(lockName, run) : run()).finally(() => {
+        refreshInFlight = null;
+      });
+    }
+    return refreshInFlight;
+  }
 
   async function request<T>(
     method: string,
@@ -67,10 +124,12 @@ export function createRakitClient(options: RakitClientOptions = {}) {
     const headers = new Headers(reqOpts.headers);
     headers.set('Accept', 'application/json');
 
-    const token = options.getAccessToken?.();
-    if (token && !headers.has('Authorization')) {
-      headers.set('Authorization', `Bearer ${token}`);
-    }
+    const autoAuthorization = !headers.has('Authorization');
+    const applyAccessToken = () => {
+      const token = options.getAccessToken?.();
+      if (autoAuthorization && token) headers.set('Authorization', `Bearer ${token}`);
+    };
+    applyAccessToken();
 
     if (reqOpts.idempotencyKey) {
       headers.set('Idempotency-Key', reqOpts.idempotencyKey);
@@ -95,13 +154,27 @@ export function createRakitClient(options: RakitClientOptions = {}) {
       }
     }
 
-    const res = await fetchImpl(url, {
-      method,
-      headers,
-      body: encodedBody,
-      credentials,
-      signal: reqOpts.signal,
-    });
+    const send = () =>
+      fetchImpl(url, {
+        method,
+        headers,
+        body: encodedBody,
+        credentials,
+        signal: reqOpts.signal,
+      });
+
+    let res = await send();
+
+    if (
+      res.status === 401 &&
+      refreshUrl &&
+      url !== refreshUrl &&
+      !reqOpts.skipAuthRefresh &&
+      (await refreshSession())
+    ) {
+      applyAccessToken();
+      res = await send();
+    }
 
     if (res.status === 304 && method === 'GET' && reqOpts.useEtag) {
       const cached = etagCache.get(url);

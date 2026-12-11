@@ -59,7 +59,8 @@ Dirancang sebagai **repo mandiri** yang dipasang ke dalam aplikasi konsumen (sep
 - [x] **`Can` (`PermissionGate`):** `<Can roles={['owner', 'cashier']}>` untuk menyembunyikan aksi sensitif sinkron dengan RBAC backend.
 - [x] **`RakitThemeProvider`:** Penyedia tema & dark mode berbasis CSS Variables.
 - [x] **`createRakitClient` (HTTP & SSE Client):**
-  - Otomatis menyisipkan `Idempotency-Key` (saat `{ idempotent: true }`), menangani refresh token `HttpOnly Cookie`, `ETag` (`304 Not Modified`), dan parsing standar `ApiError` termasuk `details.fields` (`422`) untuk React Hook Form.
+  - Otomatis menyisipkan `Idempotency-Key` (saat `{ idempotent: true }`), `ETag` (`304 Not Modified`), dan parsing standar `ApiError` termasuk `details.fields` (`422`) untuk React Hook Form.
+  - Opsi `refresh: { path }` (v0.4): saat `401`, client memanggil endpoint refresh (cookie `HttpOnly`) sekali untuk semua request yang gagal bersamaan, diserialkan antar-tab via Web Locks API (refresh token sekali pakai), lalu mengulang request asal sekali dengan header yang sama (termasuk `Idempotency-Key`). `skipAuthRefresh` untuk request seperti `login`; `onUnauthorized` dipanggil bila refresh gagal.
   - Helper `useRakitStream` untuk SSE (*Server-Sent Events*) lengkap dengan *auto-reconnect* dan *short-lived ticket*.
 - [x] **`useOptimisticVersion`:** Hook bantu menangani kolom `version` dan alur *refresh-on-conflict* (`409 VERSION_CONFLICT`).
 - [x] **Formatters Lokal Indonesia (`utils/format.ts`):** `formatRupiah(15000)`, `formatNumber`, & `formatDateTime` (`WIB/WITA/WIT`).
@@ -181,3 +182,4 @@ export function MenuManagementPage() {
 - [x] **v0.2 (Dashboard, Reliabilitas & Real-Time):** `AppShell`, `Card`/`StatCard`, `Tabs`, `PageHeader`, `ConfirmDialog`, `ImageUpload` (kompresi WebP), `NetworkStatusBanner`, `ErrorBoundary`, `Can` (RBAC), `useRakitStream` (SSE auto-reconnect + short-lived ticket), `useOptimisticVersion`, dan `useUrlQueryState`.
 - [x] **v0.3 (Form & Thermal Print):** Integrasi `RakitForm` + `useRakitForm` + `FormField` berbasis React Hook Form + Zod (auto-map error `422` per-field & `409` root alert), komponen cetak struk thermal `PrintSheet` (`58mm`/`80mm`) + `ReceiptRow`/`ReceiptDivider`, serta unit test `Vitest` + Testing Library (`17/17` passed).
 - [x] **v0.3.1 (Patch Mobile):** Wadah `ToastProvider` tidak lagi terpotong di layar sempit (`left-4 right-4`, kanan atas `max-w-sm` mulai `sm`, menghormati `safe-area-inset-top`), `role="region"` berlabel "Notifikasi", dan prop `viewportClassName` untuk mengubah posisi (`18/18` test passed).
+- [x] **v0.4 (Sesi Staf Seharian):** `createRakitClient` refresh sesi otomatis saat `401` (single-flight per tab + Web Locks lintas tab, retry sekali dengan `Idempotency-Key` yang sama, `skipAuthRefresh`), komponen `Spinner` (`role="status"`), dan unit test baru (`25/25` passed).

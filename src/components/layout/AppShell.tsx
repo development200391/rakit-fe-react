@@ -166,8 +166,8 @@ export function AppShell({
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[var(--rakit-border)] bg-[var(--rakit-surface)]/90 px-4 backdrop-blur-sm sm:px-6">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 border-b border-[var(--rakit-border)] bg-[var(--rakit-surface)]/90 px-4 backdrop-blur-sm sm:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
               aria-label="Buka menu navigasi"
@@ -176,10 +176,11 @@ export function AppShell({
             >
               <Menu className="h-5 w-5" />
             </button>
+            {/* `min-w-0` di wadah ini membuat `truncate` pada topbarLeft bekerja di layar sempit. */}
             {topbarLeft}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {showThemeToggle && themeControls && (
               <button
                 type="button"

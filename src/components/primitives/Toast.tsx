@@ -37,7 +37,20 @@ const VARIANT_ICON: Record<ToastVariant, React.ReactNode> = {
   info: <Info className="h-5 w-5 shrink-0 text-blue-600" />,
 };
 
-export function ToastProvider({ children }: { children: React.ReactNode }) {
+export interface ToastProviderProps {
+  children: React.ReactNode;
+  /** Kelas tambahan untuk wadah toast (misal mengubah posisi), digabung via `cn()`. */
+  viewportClassName?: string;
+}
+
+/**
+ * Wadah toast: di layar sempit membentang selebar layar dengan margin 1rem (tidak terpotong),
+ * mulai `sm` menempel kanan atas dengan lebar maksimal `max-w-sm`. Menghormati *safe area* (notch).
+ */
+const VIEWPORT_CLASS =
+  'pointer-events-none fixed left-4 right-4 top-[max(1rem,env(safe-area-inset-top))] z-[60] flex flex-col gap-2 sm:left-auto sm:w-full sm:max-w-sm';
+
+export function ToastProvider({ children, viewportClassName }: ToastProviderProps) {
   const [items, setItems] = useState<ToastRecord[]>([]);
 
   const dismiss = useCallback((id: string) => {
@@ -70,8 +83,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={value}>
       {children}
       <div
+        role="region"
+        aria-label="Notifikasi"
         aria-live="polite"
-        className="pointer-events-none fixed right-4 top-4 z-[60] flex w-full max-w-sm flex-col gap-2"
+        className={cn(VIEWPORT_CLASS, viewportClassName)}
       >
         {items.map((item) => (
           <div

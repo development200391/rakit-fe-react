@@ -120,6 +120,29 @@ describe('RakitThemeProvider & UI Primitives', () => {
     await user.click(screen.getByRole('button', { name: 'Tampilkan Toast' }));
     expect(screen.getByText('Menu disimpan')).toBeInTheDocument();
   });
+
+  it('keeps the toast viewport inside narrow screens and merges viewportClassName', () => {
+    const { unmount } = render(
+      <ToastProvider>
+        <span />
+      </ToastProvider>,
+    );
+    const viewport = screen.getByRole('region', { name: 'Notifikasi' });
+    // Layar sempit: dibatasi kiri & kanan (tidak `w-full` + `right-4` yang terpotong di kiri).
+    expect(viewport).toHaveClass('fixed', 'left-4', 'right-4', 'sm:left-auto', 'sm:w-full', 'sm:max-w-sm');
+    expect(viewport).not.toHaveClass('w-full');
+    expect(viewport).toHaveAttribute('aria-live', 'polite');
+    unmount();
+
+    render(
+      <ToastProvider viewportClassName="top-auto bottom-24">
+        <span />
+      </ToastProvider>,
+    );
+    const custom = screen.getByRole('region', { name: 'Notifikasi' });
+    expect(custom).toHaveClass('top-auto', 'bottom-24', 'left-4', 'right-4');
+    expect(custom.className).not.toContain('safe-area-inset-top');
+  });
 });
 
 describe('FilterBar + DataGrid + useRakitList', () => {

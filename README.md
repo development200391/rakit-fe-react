@@ -40,7 +40,7 @@ Dirancang sebagai **repo mandiri** yang dipasang ke dalam aplikasi konsumen (sep
 - [x] **`ImageUpload` / `Dropzone`:** Drag-and-drop upload dengan preview serta kompresi gambar sisi browser ke **`WebP`** sebelum dikirim ke MinIO/S3.
 - [x] **`Badge` & `StatusPill`:** Label status terstandar (misal `queued`, `preparing`, `ready`, `active`, `expired`).
 - [x] **`Modal`, `Drawer` / `BottomSheet` & `ConfirmDialog`:** Responsif (*BottomSheet* di mobile untuk modifier/keranjang, *Modal* di desktop).
-- [x] **`Toast` & `Alert`:** Notifikasi otomatis untuk aksi sukses, error jaringan, atau `409 VERSION_CONFLICT`.
+- [x] **`Toast` & `Alert`:** Notifikasi otomatis untuk aksi sukses, error jaringan, atau `409 VERSION_CONFLICT`; wadah toast aman di layar HP (selebar layar dengan margin, *safe area*), kanan atas mulai `sm`, posisi bisa diubah via `viewportClassName`.
 - [x] **`Skeleton` & `EmptyState`:** Placeholder loading dan kondisi data kosong yang rapi.
 
 ### 2. Data & Filtering (Komponen Utama Backoffice & SaaS)
@@ -180,3 +180,4 @@ export function MenuManagementPage() {
 - [x] **v0.1 (MVP — Prioritas untuk MejaQ):** Setup repo Vite Library + TypeScript + Tailwind v4 (`cn`/`cva`); buat `RakitThemeProvider`, `Button`, `Input`/`CurrencyInput`, `Select`, `Switch`, `Badge`/`StatusPill`, `Modal`/`Drawer`, `Toast`, `DataGrid` (controlled), `FilterBar` (`eq`/`in`/`gte`/`lte`), `useRakitList`, `createRakitClient`, & `formatRupiah`.
 - [x] **v0.2 (Dashboard, Reliabilitas & Real-Time):** `AppShell`, `Card`/`StatCard`, `Tabs`, `PageHeader`, `ConfirmDialog`, `ImageUpload` (kompresi WebP), `NetworkStatusBanner`, `ErrorBoundary`, `Can` (RBAC), `useRakitStream` (SSE auto-reconnect + short-lived ticket), `useOptimisticVersion`, dan `useUrlQueryState`.
 - [x] **v0.3 (Form & Thermal Print):** Integrasi `RakitForm` + `useRakitForm` + `FormField` berbasis React Hook Form + Zod (auto-map error `422` per-field & `409` root alert), komponen cetak struk thermal `PrintSheet` (`58mm`/`80mm`) + `ReceiptRow`/`ReceiptDivider`, serta unit test `Vitest` + Testing Library (`17/17` passed).
+- [x] **v0.3.1 (Patch Mobile):** Wadah `ToastProvider` tidak lagi terpotong di layar sempit (`left-4 right-4`, kanan atas `max-w-sm` mulai `sm`, menghormati `safe-area-inset-top`), `role="region"` berlabel "Notifikasi", dan prop `viewportClassName` untuk mengubah posisi (`18/18` test passed).

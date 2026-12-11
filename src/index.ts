@@ -81,6 +81,7 @@ export {
   ToastProvider,
   useToast,
   type ToastInput,
+  type ToastProviderProps,
   type ToastVariant,
 } from './components/primitives/Toast';
 

@@ -1,6 +1,6 @@
 {
   "name": "@rakit/fe-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Internal React UI & Application Framework synced 1:1 with rakit-be-rust (Rakit Protocol v1)",
   "private": true,
   "type": "module",

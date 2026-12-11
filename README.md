@@ -37,7 +37,7 @@ Dirancang sebagai **repo mandiri** yang dipasang ke dalam aplikasi konsumen (sep
 - [x] **`Input`, `Textarea`, `NumberInput` & `CurrencyInput`:** Format otomatis Rupiah (`Rp 15.000` dengan nilai integer bersih untuk `BIGINT`), prefix/suffix, error state.
 - [x] **`Select`, `MultiSelect` & `Combobox`:** Pencarian opsi, *async search*, dan dukungan pilihan modifier.
 - [x] **`Checkbox`, `RadioGroup` & `Switch`:** Termasuk toggle cepat (misal stok tersedia/habis atau buka/tutup outlet).
-- [ ] **`ImageUpload` / `Dropzone`:** Drag-and-drop upload dengan preview serta kompresi gambar sisi browser ke **`WebP`** sebelum dikirim ke MinIO/S3.
+- [x] **`ImageUpload` / `Dropzone`:** Drag-and-drop upload dengan preview serta kompresi gambar sisi browser ke **`WebP`** sebelum dikirim ke MinIO/S3.
 - [x] **`Badge` & `StatusPill`:** Label status terstandar (misal `queued`, `preparing`, `ready`, `active`, `expired`).
 - [x] **`Modal`, `Drawer` / `BottomSheet` & `ConfirmDialog`:** Responsif (*BottomSheet* di mobile untuk modifier/keranjang, *Modal* di desktop).
 - [x] **`Toast` & `Alert`:** Notifikasi otomatis untuk aksi sukses, error jaringan, atau `409 VERSION_CONFLICT`.
@@ -53,15 +53,15 @@ Dirancang sebagai **repo mandiri** yang dipasang ke dalam aplikasi konsumen (sep
 - [x] **`useRakitList` (TanStack Query Adapter):** Hook siap pakai yang menyambungkan `FilterBar` + `DataGrid` + `createRakitClient` dengan cache key otomatis dan invalidasi mudah setelah `CREATE`/`UPDATE`/`DELETE`.
 
 ### 3. Layout, Keandalan & Utilitas Aplikasi
-- [ ] **`AppShell`:** Kerangka dashboard (Sidebar collapsible, Topbar, Breadcrumb, User Menu, & Dark/Light Mode switcher).
-- [ ] **`Card`, `StatCard` & `Tabs`:** Kartu ringkasan metrik harian & navigasi tab/kategori.
-- [ ] **`NetworkStatusBanner` & `ErrorBoundary`:** Banner otomatis saat koneksi WiFi/internet putus & menyambung kembali (krusial untuk tablet KDS/Kasir) + fallback UI anti-blank-screen.
-- [ ] **`Can` (`PermissionGate`):** `<Can roles={['owner', 'cashier']}>` untuk menyembunyikan aksi sensitif sinkron dengan RBAC backend.
+- [x] **`AppShell`:** Kerangka dashboard (Sidebar collapsible, Topbar, Breadcrumb, User Menu, & Dark/Light Mode switcher).
+- [x] **`Card`, `StatCard` & `Tabs`:** Kartu ringkasan metrik harian & navigasi tab/kategori.
+- [x] **`NetworkStatusBanner` & `ErrorBoundary`:** Banner otomatis saat koneksi WiFi/internet putus & menyambung kembali (krusial untuk tablet KDS/Kasir) + fallback UI anti-blank-screen.
+- [x] **`Can` (`PermissionGate`):** `<Can roles={['owner', 'cashier']}>` untuk menyembunyikan aksi sensitif sinkron dengan RBAC backend.
 - [x] **`RakitThemeProvider`:** Penyedia tema & dark mode berbasis CSS Variables.
 - [x] **`createRakitClient` (HTTP & SSE Client):**
   - Otomatis menyisipkan `Idempotency-Key` (saat `{ idempotent: true }`), menangani refresh token `HttpOnly Cookie`, `ETag` (`304 Not Modified`), dan parsing standar `ApiError` termasuk `details.fields` (`422`) untuk React Hook Form.
   - Helper `useRakitStream` untuk SSE (*Server-Sent Events*) lengkap dengan *auto-reconnect* dan *short-lived ticket*.
-- [ ] **`useOptimisticVersion`:** Hook bantu menangani kolom `version` dan alur *refresh-on-conflict* (`409 VERSION_CONFLICT`).
+- [x] **`useOptimisticVersion`:** Hook bantu menangani kolom `version` dan alur *refresh-on-conflict* (`409 VERSION_CONFLICT`).
 - [x] **Formatters Lokal Indonesia (`utils/format.ts`):** `formatRupiah(15000)`, `formatNumber`, & `formatDateTime` (`WIB/WITA/WIT`).
 
 ---

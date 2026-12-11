@@ -17,6 +17,7 @@ export {
   formatRupiah,
   type IndonesiaTimezone,
 } from './utils/format';
+export { compressImageToWebP, type CompressWebPOptions } from './utils/image';
 
 // Protocol & Client
 export {
@@ -47,6 +48,17 @@ export {
 // Hooks
 export { useDebounce } from './hooks/useDebounce';
 export { useRakitList, type UseRakitListOptions } from './hooks/useRakitList';
+export {
+  useRakitStream,
+  type StreamStatus,
+  type UseRakitStreamOptions,
+} from './hooks/useRakitStream';
+export {
+  useOptimisticVersion,
+  type UseOptimisticVersionOptions,
+  type VersionConflictState,
+} from './hooks/useOptimisticVersion';
+export { useUrlQueryState } from './hooks/useUrlQueryState';
 
 // Primitives
 export { Button, buttonVariants, type ButtonProps } from './components/primitives/Button';
@@ -56,6 +68,8 @@ export { Select, type SelectOption, type SelectProps } from './components/primit
 export { Switch, type SwitchProps } from './components/primitives/Switch';
 export { Badge, StatusPill, type BadgeProps, type StatusPillProps } from './components/primitives/Badge';
 export { Modal, type ModalProps } from './components/primitives/Modal';
+export { ConfirmDialog, type ConfirmDialogProps } from './components/primitives/ConfirmDialog';
+export { ImageUpload, type ImageUploadProps } from './components/primitives/ImageUpload';
 export {
   ToastProvider,
   useToast,
@@ -69,3 +83,31 @@ export { FilterBar, type FilterBarProps, type FilterFieldConfig } from './compon
 export { Pagination, type PaginationProps } from './components/data/Pagination';
 export { EmptyState, type EmptyStateProps } from './components/data/EmptyState';
 export { Skeleton } from './components/data/Skeleton';
+
+// Layout Components
+export { AppShell, type AppShellProps, type NavItem } from './components/layout/AppShell';
+export {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  StatCard,
+  type StatCardProps,
+} from './components/layout/Card';
+export { Tabs, type TabItem, type TabsProps } from './components/layout/Tabs';
+export { PageHeader, type PageHeaderProps } from './components/layout/PageHeader';
+
+// Feedback & RBAC
+export {
+  NetworkStatusBanner,
+  type NetworkStatusBannerProps,
+} from './components/feedback/NetworkStatusBanner';
+export { ErrorBoundary, type ErrorBoundaryProps } from './components/feedback/ErrorBoundary';
+export {
+  Can,
+  RakitRoleProvider,
+  useRakitRole,
+  type CanProps,
+} from './components/feedback/Can';

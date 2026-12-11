@@ -1,0 +1,40 @@
+/* Rakit FE React — Design Tokens (CSS Variables, Themeable per Product) */
+
+:root {
+  --rakit-primary: #0f172a;
+  --rakit-primary-fg: #ffffff;
+  --rakit-accent: #ff6b00;
+  --rakit-accent-hover: #ea580c;
+  --rakit-accent-fg: #ffffff;
+
+  --rakit-bg: #f8fafc;
+  --rakit-surface: #ffffff;
+  --rakit-surface-muted: #f1f5f9;
+  --rakit-text: #0f172a;
+  --rakit-text-muted: #64748b;
+  --rakit-border: #e2e8f0;
+
+  --rakit-danger: #dc2626;
+  --rakit-danger-hover: #b91c1c;
+  --rakit-success: #059669;
+  --rakit-warning: #d97706;
+  --rakit-info: #2563eb;
+
+  --rakit-radius: 0.625rem;
+  --rakit-font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  --rakit-primary: #f8fafc;
+  --rakit-primary-fg: #0f172a;
+  --rakit-accent: #ff6b00;
+  --rakit-accent-hover: #fb923c;
+  --rakit-accent-fg: #ffffff;
+
+  --rakit-bg: #020617;
+  --rakit-surface: #0f172a;
+  --rakit-surface-muted: #1e293b;
+  --rakit-text: #f8fafc;
+  --rakit-text-muted: #94a3b8;
+  --rakit-border: #334155;
+}

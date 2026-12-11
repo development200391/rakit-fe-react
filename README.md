@@ -177,6 +177,6 @@ export function MenuManagementPage() {
 
 ## Roadmap Pengembangan (`rakit-fe-react`)
 
-- **v0.1 (MVP — Prioritas untuk MejaQ):** Setup repo Vite Library + TypeScript + Tailwind v4 (`cn`/`cva`) + Storybook; buat `RakitThemeProvider`, `Button`, `Input`/`CurrencyInput`, `Select`, `Switch`, `Badge`, `Modal`/`Drawer`, `Toast`, `DataGrid` (controlled), `FilterBar` (`eq`/`in`/`gte`/`lte`), `useRakitList`, `createRakitClient`, & `formatRupiah`.
-- **v0.2 (Dashboard, Reliabilitas & Real-Time):** `AppShell`, `StatCard`, `Tabs`, `ConfirmDialog`, `ImageUpload` (kompresi WebP), `NetworkStatusBanner`, `ErrorBoundary`, `Can` (RBAC), `useRakitStream` (SSE auto-reconnect), dan `useOptimisticVersion`.
-- **v0.3 (Form & Ekosistem):** Integrasi `Form` builder berbasis React Hook Form + Zod (auto-map error `422`), komponen cetak thermal helper (`PrintSheet`), unit test (`Vitest` + `Testing Library`), dan rilis `v1.0.0`.
+- [x] **v0.1 (MVP — Prioritas untuk MejaQ):** Setup repo Vite Library + TypeScript + Tailwind v4 (`cn`/`cva`); buat `RakitThemeProvider`, `Button`, `Input`/`CurrencyInput`, `Select`, `Switch`, `Badge`/`StatusPill`, `Modal`/`Drawer`, `Toast`, `DataGrid` (controlled), `FilterBar` (`eq`/`in`/`gte`/`lte`), `useRakitList`, `createRakitClient`, & `formatRupiah`.
+- [x] **v0.2 (Dashboard, Reliabilitas & Real-Time):** `AppShell`, `Card`/`StatCard`, `Tabs`, `PageHeader`, `ConfirmDialog`, `ImageUpload` (kompresi WebP), `NetworkStatusBanner`, `ErrorBoundary`, `Can` (RBAC), `useRakitStream` (SSE auto-reconnect + short-lived ticket), `useOptimisticVersion`, dan `useUrlQueryState`.
+- [x] **v0.3 (Form & Thermal Print):** Integrasi `RakitForm` + `useRakitForm` + `FormField` berbasis React Hook Form + Zod (auto-map error `422` per-field & `409` root alert), komponen cetak struk thermal `PrintSheet` (`58mm`/`80mm`) + `ReceiptRow`/`ReceiptDivider`, serta unit test `Vitest` + Testing Library (`17/17` passed).

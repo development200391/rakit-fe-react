@@ -59,6 +59,13 @@ export {
   type VersionConflictState,
 } from './hooks/useOptimisticVersion';
 export { useUrlQueryState } from './hooks/useUrlQueryState';
+export {
+  createZodResolver,
+  useRakitForm,
+  type UseRakitFormOptions,
+  type UseRakitFormReturn,
+  type ZodLikeSchema,
+} from './hooks/useRakitForm';
 
 // Primitives
 export { Button, buttonVariants, type ButtonProps } from './components/primitives/Button';
@@ -111,3 +118,22 @@ export {
   useRakitRole,
   type CanProps,
 } from './components/feedback/Can';
+
+// Form Builder
+export {
+  FormField,
+  FormSubmitButton,
+  RakitForm,
+  type FormFieldProps,
+  type RakitFormProps,
+} from './components/form/RakitForm';
+
+// Thermal Print Helper
+export {
+  PrintSheet,
+  ReceiptDivider,
+  ReceiptRow,
+  useThermalPrint,
+  type PrintSheetProps,
+  type ThermalPaperWidth,
+} from './components/print/PrintSheet';

@@ -140,3 +140,6 @@ export {
   type PrintSheetProps,
   type ThermalPaperWidth,
 } from './components/print/PrintSheet';
+
+// Multi-page Print Area
+export { PrintPortal, printWhenImagesReady, type PrintPortalProps } from './components/print/PrintPortal';

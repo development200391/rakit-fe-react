@@ -150,7 +150,8 @@ Kemudian hubungkan di `MejaQ/web/package.json` (atau lewat `pnpm-workspace.yaml`
 ### Contoh Pemakaian Tema, `FilterBar`, & `DataGrid`
 ```tsx
 import { RakitThemeProvider, DataGrid, FilterBar, Button, useRakitList } from '@rakit/fe-react';
-import '@rakit/fe-react/tokens.css';
+// CSS utama aplikasi (Tailwind v4): @import "tailwindcss"; lalu @import "@rakit/fe-react/tailwind.css";
+// (token + varian dark: yang mengikuti kelas .dark dari RakitThemeProvider)
 
 const mejaqTheme = {
   primary: '#0F172A',
@@ -185,3 +186,4 @@ export function MenuManagementPage() {
 - [x] **v0.4 (Sesi Staf Seharian):** `createRakitClient` refresh sesi otomatis saat `401` (single-flight per tab + Web Locks lintas tab, retry sekali dengan `Idempotency-Key` yang sama, `skipAuthRefresh`), komponen `Spinner` (`role="status"`), dan unit test baru (`25/25` passed).
 - [x] **v0.4.1 (Patch Mobile):** Topbar `AppShell` tidak lagi meluap di layar sempit: sisi kiri `min-w-0 flex-1` sehingga `truncate` pada `topbarLeft` bekerja, sisi kanan `shrink-0` (`26/26` test passed).
 - [x] **v0.5 (Cetak Dokumen):** `PrintPortal` untuk cetak multi-halaman (kartu QR meja, label, laporan) lewat portal anak langsung `<body>` dengan `@page` yang bisa diatur (`A4`, `A5`, ...), `printWhenImagesReady()` yang menunggu semua gambar siap sebelum `window.print()`, serta aksi `PageHeader` yang turun baris di layar sempit (`30/30` test passed).
+- [x] **v0.5.1 (Patch Mode Gelap):** Entri `@rakit/fe-react/tailwind.css` (token + `@custom-variant dark`) agar utilitas `dark:` Tailwind v4 mengikuti kelas `.dark` dari `RakitThemeProvider`, bukan `prefers-color-scheme` OS (`31/31` test passed).

@@ -1,0 +1,15 @@
+/*
+ * Rakit FE React — entri Tailwind CSS v4 untuk aplikasi konsumen.
+ * Impor SETELAH `@import "tailwindcss";` di CSS utama aplikasi:
+ *
+ *   @import "tailwindcss";
+ *   @import "@rakit/fe-react/tailwind.css";
+ *   @source "../node_modules/@rakit/fe-react/src";   // atau path submodule
+ *
+ * Tanpa ini, varian `dark:` Tailwind v4 mengikuti `prefers-color-scheme` OS, sedangkan
+ * `RakitThemeProvider` mengganti mode lewat kelas `.dark` di <html>: komponen bisa tampil
+ * gelap di tema terang (atau sebaliknya).
+ */
+@import "./tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));

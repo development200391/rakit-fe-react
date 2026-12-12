@@ -17,7 +17,7 @@ Client-neutral, Git-tracked project memory for the `@rakit/fe-react` internal Re
 ## Topics
 
 - [Architecture, Theming & Rakit Protocol v1 Client](topics/architecture-and-protocol.md) — Read when changing theme CSS Variables, `createRakitClient`, `DataGrid`/`FilterBar`, `useRakitForm`, `useRakitStream`, or `PrintSheet`. <!-- cues: css variables, theme, datagrid, filterbar, tanstack query, react-hook-form, zod, 422, sse ticket, printsheet, 58mm, 80mm, src/theme/, src/types/, src/client/, src/hooks/, src/components/ -->
-- [Library Build, Exports & Vitest Gotchas](topics/build-and-testing-gotchas.md) — Read before modifying `vite.config.ts`, `package.json` exports/peerDependencies, Tailwind v4 CSS outputs, or async React component tests. <!-- cues: vite build, index.css, styles.css, exports, peerDependencies, externals, vitest, act, tailwind v4, package.json, vite.config.ts, vitest.config.ts, tests/ -->
+- [Library Build, Exports & Vitest Gotchas](topics/build-and-testing-gotchas.md) — Read before modifying `vite.config.ts`, `package.json` exports/peerDependencies, Tailwind v4 CSS outputs, or async React component tests. <!-- cues: vite build, index.css, styles.css, tailwind.css, dark mode, custom-variant, exports, peerDependencies, externals, vitest, act, tailwind v4, package.json, vite.config.ts, vitest.config.ts, tests/ -->
 
 ## Active handoffs
 
